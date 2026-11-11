@@ -1,5 +1,14 @@
 # Third-party notices
 
+## Lora
+
+The locally bundled Lora variable font in `assets/fonts/lora-latin-variable.woff2`
+is distributed under the SIL Open Font License, Version 1.1.
+
+Source: https://github.com/google/fonts/tree/main/ofl/lora
+
+The full copyright notice and license are in `assets/fonts/Lora-OFL.txt`.
+
 ## Hover Tilt
 
 The moving gradient and masked glare technique in `src/components/HolographicFoil.css`

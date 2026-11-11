@@ -62,11 +62,10 @@ export default function CardFront({ model }) {
   return <svg className="holo-front-layout" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${CARD_WIDTH} ${CARD_HEIGHT}`} width={CARD_WIDTH} height={CARD_HEIGHT} aria-hidden="true">
     <text className={`holo-front-name${model.mode === 'mercor' ? ' holo-front-name--overline' : ''}`} x="40" y="68.2305">{model.name}</text>
     <text className="holo-front-title">
-      <tspan x="39" y="157.461">Mercor</tspan>
-      <tspan x="39" y="205.461">Unwrapped</tspan>
-      <tspan x="39" y="253.461">{model.year}</tspan>
+      <tspan x="39" y="157.461">My {model.year}</tspan>
+      <tspan x="39" y="205.461">on Mercor</tspan>
     </text>
-    {highlights.slice(0, statColumns.length).map((item, index) => <CardStat key={item.id} item={item} {...statColumns[index]} labelY={325.545} valueY={368.096} />)}
-    {highlights.slice(statColumns.length).map((item, index) => <CardStat key={item.id} item={item} {...statColumns[index]} labelY={429} valueY={471} />)}
+    {highlights.slice(0, statColumns.length).map((item, index) => <CardStat key={item.id} item={item} {...statColumns[index]} labelY={269.545} valueY={312.096} />)}
+    {highlights.slice(statColumns.length).map((item, index) => <CardStat key={item.id} item={item} {...statColumns[index]} labelY={373} valueY={415} />)}
   </svg>;
 }

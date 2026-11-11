@@ -204,7 +204,7 @@ export function buildShareModel(report) {
     card('hours', '9.8M+ hours training AI with Mercor.', '9.8M+', 'hours training AI'),
     ...(report.mode === 'mercor' ? [universalCards().start.find(item => item.id === 'first-year')] : []),
   ];
-  const title = `${report.mode === 'personal' ? 'My' : 'Our'} Mercor Unwrapped ${YEAR}`;
+  const title = `My ${YEAR} on Mercor`;
   const shareText = highlights.map(item => {
     if (item.id === 'multiple-certifications') return `I hold ${item.value} Mercor certifications.`;
     return item.personal

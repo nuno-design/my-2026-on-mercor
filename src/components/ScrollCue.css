@@ -1,0 +1,38 @@
+.scroll-indicator {
+  position: fixed;
+  z-index: 40;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 44px;
+  min-height: 64px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--button-radius);
+  color: var(--gray-900);
+  background: transparent;
+  box-shadow: none;
+  transition: opacity .25s ease;
+}
+.scroll-indicator__mouse { width: 24px; height: 28px; }
+.scroll-indicator__chevron {
+  width: 18px;
+  height: 18px;
+  animation: scroll-indicator-nudge 2s ease-in-out infinite;
+}
+.scroll-indicator:disabled { opacity: 0; pointer-events: none; }
+.scroll-indicator:disabled svg { animation: none; }
+@keyframes scroll-indicator-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator { transition: none; }
+  .scroll-indicator svg { animation: none; }
+}
+@media print { .scroll-indicator { display: none; } }

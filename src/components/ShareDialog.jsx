@@ -17,7 +17,7 @@ export default function ShareDialog({ report, model, onClose, onHideEarnerRankCh
   // A privacy change immediately replaces the previous draft with safe copy.
   const shareText = draft.model === model ? draft.text : model.summary;
   const ready = image?.model === model;
-  const filename = `mercor-unwrapped-${model.year}-${model.mode}.png`;
+  const filename = `my-${model.year}-on-mercor-${model.mode}.png`;
   useEffect(() => {
     const element = dialog.current;
     element.showModal();

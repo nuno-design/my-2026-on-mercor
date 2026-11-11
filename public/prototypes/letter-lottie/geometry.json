@@ -1,0 +1,13 @@
+{
+  "width": 600,
+  "height": 900,
+  "paper": {
+    "x": 110,
+    "y": 210,
+    "width": 380,
+    "height": 480
+  },
+  "firstFrame": 0,
+  "lastFrame": 120,
+  "frameRate": 60
+}

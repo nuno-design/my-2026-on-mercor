@@ -1,0 +1,142 @@
+{
+  "width": 520,
+  "height": 520,
+  "fps": 30,
+  "firstFrame": 0,
+  "lastFrame": 120,
+  "format": "vector",
+  "loop": false,
+  "illustrations": [
+    {
+      "key": "community-briefcase",
+      "section": "Our year, together",
+      "title": "Briefcase",
+      "motion": "Front flap opens slightly around its top hinge",
+      "filename": "mercor-hero-community-briefcase.json",
+      "bytes": 72720,
+      "layers": 5,
+      "animatedParts": [
+        "flap"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "domain-expert",
+      "section": "Your start",
+      "title": "Domain expert",
+      "motion": "Expert rises and board lettering lifts",
+      "filename": "mercor-hero-domain-expert.json",
+      "bytes": 47464,
+      "layers": 7,
+      "animatedParts": [
+        "lettering",
+        "expert"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "project",
+      "section": "Your field",
+      "title": "Processor",
+      "motion": "Upper module lifts and controls respond",
+      "filename": "mercor-hero-project.json",
+      "bytes": 62128,
+      "layers": 12,
+      "animatedParts": [
+        "lid",
+        "button0",
+        "button1"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "growth",
+      "section": "How you worked",
+      "title": "Growth & achievement",
+      "motion": "Columns extend with rigid caps and fixed bases",
+      "filename": "mercor-hero-growth.json",
+      "bytes": 76033,
+      "layers": 9,
+      "animatedParts": [
+        "column0",
+        "column1",
+        "column2"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "work-activity",
+      "section": "Your credentials",
+      "title": "Activity dashboard",
+      "motion": "Chart lifts and window controls pulse",
+      "filename": "mercor-hero-work-activity.json",
+      "bytes": 45771,
+      "layers": 12,
+      "animatedParts": [
+        "chart",
+        "control0",
+        "control1",
+        "control2"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "referrals",
+      "section": "People you brought in",
+      "title": "Referral cards",
+      "motion": "Five cards rise in a staggered wave",
+      "filename": "mercor-hero-referrals.json",
+      "bytes": 69548,
+      "layers": 16,
+      "animatedParts": [
+        "card0",
+        "card1",
+        "card2",
+        "card3",
+        "card4"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": null
+      }
+    },
+    {
+      "key": "earnings",
+      "section": "Your rank",
+      "title": "Piggy bank",
+      "motion": "Coin lifts, turns and settles toward the slot",
+      "filename": "mercor-hero-earnings.json",
+      "bytes": 84267,
+      "layers": 5,
+      "animatedParts": [
+        "coin"
+      ],
+      "format": "vector",
+      "audit": {
+        "noRasterAssets": true,
+        "slotStationary": true
+      }
+    }
+  ]
+}

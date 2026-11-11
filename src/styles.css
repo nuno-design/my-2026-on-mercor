@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Lora";
+  src: url("../assets/fonts/lora-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --violet: #4F39F6;
@@ -16,8 +24,9 @@
   --ink: var(--gray-900);
   --white: var(--gray-50);
   --serif: var(--content-font);
-  --display: "P22 Mackinac Pro", "P22 Mackinac", var(--content-font);
+  --display: "Lora", Georgia, serif;
   --font-size-min: 16px;
+  --button-radius: 8px;
   --content-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
   --ease: cubic-bezier(.22,.72,.22,1);
   font-family: var(--content-font);
@@ -42,7 +51,7 @@ a { color: inherit; text-decoration: none; }
 }
 .control-pill {
   width: 48px; height: 38px; padding: 0; display: grid; place-items: center;
-  border: 1px solid currentColor; border-radius: 999px;
+  border: 1px solid currentColor; border-radius: var(--button-radius);
   color: inherit; background: rgba(255,255,255,.04);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   transition: background .2s ease, transform .2s ease, border-color .2s ease;
@@ -227,7 +236,7 @@ body[data-tone="light"] .fixed-share { color: var(--gray-900); }
 .ending-bottom p { margin: 0; color: rgba(255,255,255,.7); font-size: var(--font-size-min); letter-spacing: .08em; text-transform: uppercase; }
 .share-button {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 38px; padding: 0 14px;
-  border: 1px solid rgba(255,255,255,.38); border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.38); border-radius: var(--button-radius);
   color: #fff; background: rgba(255,255,255,.09);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   font-size: var(--font-size-min); transition: color .35s ease, background .2s ease, border-color .35s ease;
@@ -309,7 +318,7 @@ body { background: #fff; color: var(--gray-900); }
 .site-controls { left: 16px; }
 .site-actions { right: 20px; gap: 12px; }
 .mercor-logo { width: 35.2px; height: 31.2px; }
-.control-pill.fixed-sound, .share-button.fixed-share, .edition-control {
+.control-pill.fixed-sound, .share-button.fixed-share {
   position: relative;
   display: flex;
   flex-direction: row;
@@ -319,46 +328,20 @@ body { background: #fff; color: var(--gray-900); }
   gap: 8px;
   height: 40px;
   min-height: 40px;
-  border: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.11));
-  border-radius: 110px;
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
-  backdrop-filter: blur(16px) saturate(1.1);
   flex: none;
   order: 1;
   flex-grow: 0;
 }
-@property --glass-rim-shift {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-/* Animate the light inside the mask so the button outline stays in place. */
-.control-pill.fixed-sound::before, .share-button.fixed-share::before, .edition-control::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(calc(45deg + var(--glass-rim-shift)),
-    color-mix(in srgb, var(--glass-rim-color, #fff) 90%, transparent) 0%,
-    color-mix(in srgb, var(--glass-rim-color, #fff) 65%, transparent) 14%,
-    color-mix(in srgb, var(--glass-rim-color, #fff) 3%, transparent) 42%,
-    color-mix(in srgb, var(--glass-rim-color, #fff) 3%, transparent) 58%,
-    color-mix(in srgb, var(--glass-rim-color, #fff) 45%, transparent) 86%,
-    color-mix(in srgb, var(--glass-rim-color, #fff) 80%, transparent) 100%);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  transition: --glass-rim-shift 650ms cubic-bezier(.22, .72, .22, 1);
-}
-.control-pill.fixed-sound:is(:hover, :focus-visible)::before,
-.share-button.fixed-share:is(:hover, :focus-visible)::before,
-.edition-control:is(:hover, :focus-within)::before {
-  --glass-rim-shift: 90deg;
+/* Frosted surface for the header controls. */
+.control-pill.fixed-sound, .share-button.fixed-share {
+  border: 1px solid rgb(255 255 255 / .5);
+  border-radius: var(--button-radius);
+  color: var(--gray-900);
+  background: rgb(255 255 255 / .8);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 3px 16px rgb(0 0 0 / .08);
+  transition: opacity .25s ease, background .2s ease;
 }
 .control-pill.fixed-sound { width: 40px; }
 .share-button.fixed-share {
@@ -370,26 +353,15 @@ body { background: #fff; color: var(--gray-900); }
 }
 .control-pill.fixed-sound svg { width: 16px; height: 16px; }
 .share-button.fixed-share svg { width: 14px; height: 14px; }
-.control-pill.fixed-sound:hover, .share-button.fixed-share:hover, .edition-control:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.21), rgba(255, 255, 255, 0.15));
+.control-pill.fixed-sound:hover, .share-button.fixed-share:hover {
+  background: rgb(255 255 255 / .95);
+}
+.control-pill.fixed-sound:hover { transform: none; }
+.control-pill.fixed-sound:focus-visible, .share-button.fixed-share:focus-visible, .scroll-indicator:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
 }
 body[data-tone="light"] .site-controls, body[data-tone="light"] .site-actions { color: var(--gray-800); }
-body[data-tone="light"] .control-pill.fixed-sound,
-body[data-tone="light"] .share-button.fixed-share,
-body[data-tone="light"] .edition-control {
-  --glass-tint: #404040;
-  --glass-rim-color: color-mix(in srgb, var(--glass-tint) 28%, transparent);
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--glass-tint) 6%, transparent),
-    color-mix(in srgb, var(--glass-tint) 3%, transparent));
-}
-body[data-tone="light"] .control-pill.fixed-sound:hover,
-body[data-tone="light"] .share-button.fixed-share:hover,
-body[data-tone="light"] .edition-control:hover {
-  background: linear-gradient(135deg,
-    color-mix(in srgb, var(--glass-tint) 9%, transparent),
-    color-mix(in srgb, var(--glass-tint) 5%, transparent));
-}
 .hero.report-cover {
   position: relative; height: clamp(1260px, 95vw, 1810px); min-height: 0; padding: 0; overflow: hidden;
   color: #fff;
@@ -415,16 +387,15 @@ body[data-tone="light"] .edition-control:hover {
 .report-cover .hero-kicker { display: none; }
 .report-cover .hero-title {
   position: relative;
-  margin: -.12em 0; font-family: var(--display); font-size: clamp(72px,10vw,182px); font-weight: 400;
-  line-height: .9; letter-spacing: -.045em; text-transform: none; text-shadow: none;
+  /* Figma 5737:2504: Lora Regular, 160px, 104.8% leading, -4.8px tracking. */
+  margin: -.12em 0; font-family: var(--display); font-size: clamp(72px,14vw,160px); font-weight: 400;
+  line-height: 1.048; letter-spacing: -.03em; text-transform: none; text-shadow: none;
   /* Cover glyph overshoot without changing the heading's layout height. */
   padding-block: .12em;
   color: #fff;
   -webkit-text-fill-color: currentColor;
   -webkit-text-stroke: 1px rgba(255, 255, 255, .84);
 }
-.report-cover .hero-title-line:nth-child(2) { margin-top: -10px; }
-.report-cover .hero-title-line:nth-child(3) { margin-top: 10px; }
 .letter-card {
   position: absolute; top: clamp(650px,46vw,888px); left: 0; right: 0; z-index: 2; width: min(380px,calc(100vw - 40px));
   margin-inline: auto; padding: 34px 32px 30px; color: var(--gray-800); background: #fff;
@@ -479,9 +450,9 @@ body[data-tone="light"] .edition-control:hover {
   .site-actions { top: 17px; right: 15px; gap: 7px; }
   .mercor-logo { width: 30.4px; height: 27.2px; }
   .hero.report-cover { height: 1040px; --cover-title-size: clamp(61px,14vw,108px); }
-  /* Center the three .9em title lines in the first screen, independently of
+  /* Center the two 1.048em title lines in the first screen, independently of
      the longer scroll area used to unfold the letter. */
-  .report-cover .hero-content { top: calc(50svh - var(--cover-title-size) * 1.35); padding: 0 12px; }
+  .report-cover .hero-content { top: calc(50svh - var(--cover-title-size) * 1.048); padding: 0 12px; }
   .report-cover .hero-title { font-size: var(--cover-title-size); }
   .letter-card { top: 440px; padding: 26px 24px; font-size: var(--font-size-min); }
   .report-inner { padding: 66px 24px; }

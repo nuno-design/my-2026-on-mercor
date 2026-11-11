@@ -5,6 +5,7 @@ import { Cover, ReportChapter } from './components/ReportSections';
 import ClosingSection from './components/ClosingSection';
 import ShareDialog from './components/ShareDialog';
 import ViewportBlur from './components/ViewportBlur';
+import ScrollCue from './components/ScrollCue';
 import useAmbientSoundtrack from './hooks/useAmbientSoundtrack';
 import useReportNavigation from './hooks/useReportNavigation';
 import useScrollBend from './hooks/useScrollBend';
@@ -40,14 +41,6 @@ export default function App() {
   function changePrivacy(value) {
     setHideEarnerRank(value);
   }
-  function changeMode(value) {
-    if (value === mode) return;
-    const url = new URL(window.location.href);
-    url.searchParams.set('view', value); url.hash = '';
-    window.history.pushState(null, '', url);
-    setMode(value);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }
   function openShare() {
     trackReportEvent('share_preview_opened', shareModel);
     setSharing(true);
@@ -60,18 +53,19 @@ export default function App() {
       if (result === 'copied') showToast('Referral link copied');
     } catch { showToast('Sharing was not available.'); }
   }, [report.referralUrl, showToast]);
-  const { activeSection } = useReportNavigation(reportRef, contentKey);
+  const { activeSection, scrollToSection } = useReportNavigation(reportRef, contentKey);
   const sound = useAmbientSoundtrack(showToast);
   useScrollBend(reportRef, contentKey);
 
   return <MotionConfig reducedMotion="user">
-    <SiteControls sound={sound} onShare={openShare} mode={mode} onModeChange={changeMode} />
-    <main ref={reportRef} id="report" aria-label={`Mercor Unwrapped ${report.year} · ${mode === 'personal' ? 'Personal' : 'Mercor-wide'}`}>
+    <SiteControls sound={sound} onShare={openShare} />
+    <main ref={reportRef} id="report" aria-label={`My ${report.year} on Mercor · ${mode === 'personal' ? 'Personal' : 'Mercor-wide'}`}>
       <Cover key={mode} report={report} onFoldMotion={sound.setPaperMotion} />
       {report.sections.map(section => <ReportChapter key={`${mode}:${section.id}`} section={section} report={report} onHideEarnerRankChange={changePrivacy} />)}
       <ClosingSection report={report} shareModel={shareModel} onShare={openShare} onHideEarnerRankChange={changePrivacy} onShareReferral={shareReferral} onCardFlip={sound.playCardFlip} />
     </main>
     <ViewportBlur />
+    <ScrollCue onScrollDown={() => scrollToSection('closing')} hidden={sharing} />
     {sharing && <ShareDialog report={report} model={shareModel} onClose={() => setSharing(false)} onHideEarnerRankChange={changePrivacy} />}
     <div className={`toast${toast ? ' show' : ''}`} role="status" aria-live="polite">{toast}</div>
     <div className="sr-only" aria-live="polite">{activeSection}</div>

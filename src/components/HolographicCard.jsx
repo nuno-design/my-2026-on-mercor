@@ -173,7 +173,7 @@ export default function HolographicCard({ model, onFlip }) {
   }
 
   return <div ref={stageRef} className="holo-stage" data-bend="always">
-    <button type="button" className={`holo-card-button${dragging ? ' is-dragging' : ''}`} data-ui-sound="card" aria-label={`Flip your Mercor Unwrapped card ${flipped ? 'to your results' : 'to the back'}`} aria-pressed={flipped} aria-describedby={descriptionId}
+    <button type="button" className={`holo-card-button${dragging ? ' is-dragging' : ''}`} data-ui-sound="card" aria-label={`Flip your ${model.title} card ${flipped ? 'to your results' : 'to the back'}`} aria-pressed={flipped} aria-describedby={descriptionId}
       onPointerDown={startDrag} onPointerUp={finishDrag} onPointerEnter={followPointer} onPointerMove={followPointer} onPointerLeave={resetPointer}
       onPointerCancel={event => finishDrag(event, true)} onLostPointerCapture={event => finishDrag(event, true)} onBlur={resetPointer} onFocus={showFocusFoil}
       onClick={flipCard} onKeyDown={onKeyDown}>

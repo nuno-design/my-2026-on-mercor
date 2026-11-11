@@ -1,4 +1,4 @@
-# Mercor Unwrapped
+# My 2026 on Mercor
 
 React + Vite, with Motion for React animations and Lenis for smooth scrolling.
 
@@ -53,8 +53,8 @@ blender --background --python scripts/build-piggy-bank.py
 
 ## 2026 editions and mock data
 
-Use `/?view=personal` (the default) and `/?view=mercor`, or the edition switch
-in the header. Both editions retain the original illustrations, folded letter,
+Use `/?view=personal` (the default) and `/?view=mercor` to access each edition.
+Both editions retain the original illustrations, folded letter,
 holographic card, soundtrack, and reduced-motion support. The personal edition
 uses the mock inputs without sample labels in the UI, downloaded PNG, or copied text.
 

@@ -21,6 +21,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^6.1.2",
     "@xmldom/xmldom": "^0.9.12",
-    "vite": "^8.3.4"
+    "fontkit": "^2.0.4",
+    "vite": "^8.3.4",
+    "wawoff2": "^2.0.1"
   }
 }

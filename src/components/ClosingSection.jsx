@@ -1,11 +1,10 @@
 import { useRef } from 'react';
-import { Link2, Share2 } from 'lucide-react';
+import { Check, Link2, Share2 } from 'lucide-react';
 import Reveal from './Reveal';
 import HolographicCard from './HolographicCard';
 import CelebrationConfetti from './CelebrationConfetti';
 import GlowHeading from './GlowHeading';
 import GlowMark from './GlowMark';
-import RankPrivacyControl from './RankPrivacyControl';
 import mercorMark from '../../assets/mercor-logo.svg';
 import referralArt from '../../assets/art-referrals.svg';
 import './ClosingSection.css';
@@ -19,9 +18,18 @@ export default function ClosingSection({ report, shareModel, onShare, onHideEarn
       <Reveal className="closing-celebration" data-bend-space>
         <div className="closing-share-copy" data-bend="always">
           <h2 ref={titleRef} id="closing-title" className="closing-title">{personal ? <>You did really well<br />this year</> : <>Incredible work.<br />All of you.</>}</h2>
-          <p className="closing-caption">{personal ? 'You helped shape AI in 2026. Share your part in the story.' : '140,000+ experts. Millions of hours. One extraordinary community.'}</p>
-          <button className="closing-button closing-button--primary" type="button" onClick={onShare}><Share2 aria-hidden="true" /> Share</button>
-          {report.hasEarnerRank && <RankPrivacyControl hidden={report.hideEarnerRank} onChange={onHideEarnerRankChange} />}
+          <p className="closing-caption">{personal ? <>
+            <span className="closing-caption-line">Take a moment to pat yourself on the back</span>{' '}
+            <span className="closing-caption-line">and share your {report.year} Mercor Journey with the world</span>
+          </> : '140,000+ experts. Millions of hours. One extraordinary community.'}</p>
+          <div className="closing-share-actions">
+            <button className="closing-button closing-button--primary" type="button" onClick={onShare}><Share2 aria-hidden="true" /> Share</button>
+            {report.hasEarnerRank && <label className="closing-income">
+              <input type="checkbox" checked={!report.hideEarnerRank} onChange={event => onHideEarnerRankChange(!event.target.checked)} />
+              <span className="closing-checkbox" aria-hidden="true"><Check strokeWidth={3} /></span>
+              <span>Include Income</span>
+            </label>}
+          </div>
         </div>
         <HolographicCard model={shareModel} onFlip={onCardFlip} />
       </Reveal>
@@ -32,7 +40,7 @@ export default function ClosingSection({ report, shareModel, onShare, onHideEarn
       </Reveal>
       <Reveal as="footer" className="closing-note" data-bend="always">
         <GlowMark className="closing-mark" src={mercorMark} width="84" height="74" alt="Mercor" />
-        <GlowHeading as="h3" lines={['Thank', 'You']} />
+        <GlowHeading as="h3" lines={['Thank You']} />
         <p>
           <span className="closing-note-line">We truly appreciate your help on our mission to</span>{' '}
           <span className="closing-note-line">organizing human intelligence to power the</span>{' '}

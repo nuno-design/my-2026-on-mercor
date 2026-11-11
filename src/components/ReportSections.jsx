@@ -19,7 +19,7 @@ import domainExpertArt from '../../assets/art-domain-expert.svg';
 const artwork = { 'work-activity': workArt, project: projectArt, referrals: referralArt, 'community-briefcase': communityArt, community: reachArt, growth: growthArt, 'domain-expert': domainExpertArt };
 
 export function Cover({ report, onFoldMotion }) {
-  return <section className="page-section hero report-cover nav-section" id="intro" data-label={`Mercor Unwrapped ${report.year}`} data-tone="dark" data-bend-space>
+  return <section className="page-section hero report-cover nav-section" id="intro" data-label={`My ${report.year} on Mercor`} data-tone="dark" data-bend-space>
     <div className="hero-content" data-bend="always">
       <HeroTitle year={report.year} />
     </div>

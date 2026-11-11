@@ -1,0 +1,109 @@
+{
+  "recipient": null,
+  "paragraphs": [
+    "To the Mercor community,",
+    "This year, 140,000+ experts in 140+ countries and regions spent 9.8M+ hours training AI with Mercor. Behind those numbers are people bringing their knowledge, creativity, and care to the work. I’m deeply grateful for what this community has accomplished together.",
+    "Across fields, time zones, and continents, you showed what human expertise can make possible. Thank you for the dedication you bring to your work and for being part of Mercor’s journey. As we look ahead, I’m excited for what we’ll build together next.",
+    "Brendan Foody",
+    "CEO, Mercor"
+  ],
+  "greeting": null,
+  "lines": [
+    {
+      "text": "To the Mercor community,",
+      "baseline": 43,
+      "panel": 0,
+      "dynamic": false
+    },
+    {
+      "text": "This year, 140,000+ experts in 140+",
+      "baseline": 71.5,
+      "panel": 0,
+      "dynamic": false
+    },
+    {
+      "text": "countries and regions spent 9.8M+ hours",
+      "baseline": 94,
+      "panel": 0,
+      "dynamic": false
+    },
+    {
+      "text": "training AI with Mercor. Behind those",
+      "baseline": 116.5,
+      "panel": 0,
+      "dynamic": false
+    },
+    {
+      "text": "numbers are people bringing their",
+      "baseline": 139,
+      "panel": 0,
+      "dynamic": false
+    },
+    {
+      "text": "knowledge, creativity, and care to the work.",
+      "baseline": 179,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "I’m deeply grateful for what this community",
+      "baseline": 201.5,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "has accomplished together.",
+      "baseline": 224,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "Across fields, time zones, and continents,",
+      "baseline": 259.5,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "you showed what human expertise can",
+      "baseline": 282,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "make possible. Thank you for the dedication",
+      "baseline": 304.5,
+      "panel": 1,
+      "dynamic": false
+    },
+    {
+      "text": "you bring to your work and for being part of",
+      "baseline": 339,
+      "panel": 2,
+      "dynamic": false
+    },
+    {
+      "text": "Mercor’s journey. As we look ahead, I’m",
+      "baseline": 361.5,
+      "panel": 2,
+      "dynamic": false
+    },
+    {
+      "text": "excited for what we’ll build together next.",
+      "baseline": 384,
+      "panel": 2,
+      "dynamic": false
+    },
+    {
+      "text": "Brendan Foody",
+      "baseline": 419.5,
+      "panel": 2,
+      "dynamic": false
+    },
+    {
+      "text": "CEO, Mercor",
+      "baseline": 442,
+      "panel": 2,
+      "dynamic": false
+    }
+  ]
+}

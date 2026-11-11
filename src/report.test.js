@@ -187,5 +187,5 @@ test('mock monthly hours reconcile and shared text starts with the report title'
   assert.equal(demoExpert.monthlyHours.reduce((sum, value) => sum + value, 0), demoExpert.hours);
   const model = buildShareModel(buildReport({ expert: demoExpert, cohorts: demoCohorts }));
   assert.equal(model.isDemo, true);
-  assert.match(model.summary, /^My Mercor Unwrapped 2026:/);
+  assert.match(model.summary, /^My 2026 on Mercor:/);
 });
